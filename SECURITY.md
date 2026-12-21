@@ -2,21 +2,18 @@
 
 ## Reporting a vulnerability
 
-Please report security issues privately via GitHub's
-[private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
-on this repository.
+To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
+You can also use [GitHub's private reporting form](https://github.com/P4suta/project-template/security/advisories/new).
+Keep vulnerability details out of public issues.
 
-If GitHub's reporter is unavailable, contact the maintainer listed in
-[`.github/CODEOWNERS`](.github/CODEOWNERS).
-
-We aim to acknowledge receipt within 72 hours. Coordinated disclosure
-windows are agreed case-by-case based on severity and downstream impact.
+The maintainers aim to acknowledge reports within 72 hours.
+The maintainers and the reporter agree on a disclosure date based on severity and downstream impact.
 
 ## Scope
 
-The `tmpl` engine and the layer assets under `.template/layers/`. Issues
-in third-party crates depended on by the engine should be reported
-upstream; we will track and update.
+The policy covers the `tmpl` engine and the layer assets under `.template/layers/`.
+Report issues in third-party crates to their maintainers.
+The project maintainers track upstream fixes and update the dependencies.
 
 ## Supply chain
 
