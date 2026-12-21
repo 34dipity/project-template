@@ -2,7 +2,7 @@ use std::{fs, path::Path, process::Command};
 
 use tmpl::{State, state::applied_paths};
 
-fn render(template: &Path, destination: &Path) -> State {
+fn render(template: &Path, destination: &Path, account: &str) -> State {
     let output = Command::new(env!("CARGO_BIN_EXE_tmpl"))
         .arg("--template-root")
         .arg(template)
@@ -13,7 +13,7 @@ fn render(template: &Path, destination: &Path) -> State {
             "--project-name",
             "smoke-test",
             "--project-owner",
-            "P4suta",
+            account,
             "--project-description",
             "Template verification",
         ])
@@ -71,8 +71,8 @@ fn bundled_cli_render_is_nonempty_reproducible_and_resolves_all_placeholders() {
         .expect("template directory");
     let first = tempfile::tempdir().expect("first destination");
     let second = tempfile::tempdir().expect("second destination");
-    let first_state = render(template, first.path());
-    let second_state = render(template, second.path());
+    let first_state = render(template, first.path(), "P4suta");
+    let second_state = render(template, second.path(), "P4suta");
     assert!(
         !first_state.applied.is_empty(),
         "the full render must cover bundled layers"
@@ -87,4 +87,44 @@ fn bundled_cli_render_is_nonempty_reproducible_and_resolves_all_placeholders() {
     );
     check_placeholders(first.path());
     check_placeholders(second.path());
+}
+
+#[test]
+fn contact_routes_follow_the_project_account() {
+    let template = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .expect("template directory");
+    let documents = |account: &str| {
+        let dest = tempfile::tempdir().expect("destination");
+        render(template, dest.path(), account);
+        ["README.md", "SECURITY.md"]
+            .map(|file| fs::read_to_string(dest.path().join(file)).expect("rendered document"))
+    };
+    let [readme, policy] = documents("P4suta");
+    assert!(readme.contains("## Contact"));
+    let paragraph = |document: &str, heading: &str| {
+        document
+            .split_once(heading)
+            .expect("section heading")
+            .1
+            .trim_start()
+            .split_once("\n\n")
+            .expect("section paragraph")
+            .0
+            .to_owned()
+    };
+    insta::assert_snapshot!(paragraph(&readme, "## Contact"), @r"
+    Report bugs and request features in [GitHub Issues](https://github.com/P4suta/smoke-test/issues).
+    For private inquiries or questions about multiple projects, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
+    Follow the [security policy](SECURITY.md) to report a vulnerability.
+    ");
+    insta::assert_snapshot!(paragraph(&policy, "## Reporting a vulnerability"), @r"
+    If available, use [GitHub's private reporting form](https://github.com/P4suta/smoke-test/security/advisories/new).
+    You can also email [security@yasunobu.dev](mailto:security@yasunobu.dev).
+    Keep vulnerability details out of public issues.
+    ");
+    let [readme, policy] = documents("another-account");
+    assert!(!readme.contains("yasunobu.dev"));
+    assert!(!policy.contains("yasunobu.dev"));
+    assert!(policy.contains("private vulnerability reporting"));
 }
