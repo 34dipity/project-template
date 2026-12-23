@@ -704,7 +704,7 @@ fn entrypoint(root: &Path, recipes: JustRecipes) -> Result<()> {
         .env("MISE_TRUSTED_CONFIG_PATHS", root)
         .args([
             "x",
-            "just@1.59.0",
+            "just@1.60.0",
             "--",
             "just",
             "--dump",
