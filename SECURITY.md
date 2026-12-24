@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
-You can also use [GitHub's private reporting form](https://github.com/P4suta/project-template/security/advisories/new).
+You can also use [GitHub's private reporting form](https://github.com/34dipity/project-template/security/advisories/new).
 Keep vulnerability details out of public issues.
 
 The maintainers aim to acknowledge reports within 72 hours.
@@ -17,7 +17,7 @@ The project maintainers track upstream fixes and update the dependencies.
 
 ## Supply chain
 
-- Dependencies are pinned via `Cargo.lock` (committed) and updated weekly by Renovate, following the shared [P4suta/renovate-config](https://github.com/P4suta/renovate-config) preset.
+- Dependencies are pinned via `Cargo.lock` (committed) and updated weekly by Renovate, following the shared [34dipity/renovate-config](https://github.com/34dipity/renovate-config) preset.
   Renovate waits three days after a release before proposing it; minor and patch updates then merge automatically once CI passes, and major updates wait for a maintainer.
   We do not pre-emptively pin to specific patch versions in `Cargo.toml` — `cargo update`, run by Renovate's lock-file maintenance, is the regular cadence.
 - GitHub Actions are pinned to commit SHAs and bumped by Renovate.

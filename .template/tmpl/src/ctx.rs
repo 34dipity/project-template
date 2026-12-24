@@ -24,7 +24,7 @@ pub struct Context {
 pub struct ProjectInfo {
     /// Repository name (e.g. `my-project`).
     pub name: String,
-    /// Repository owner / organisation login (e.g. `P4suta`).
+    /// Repository owner / organisation login (e.g. `34dipity`).
     pub owner: String,
     /// One-line description.
     #[serde(default)]

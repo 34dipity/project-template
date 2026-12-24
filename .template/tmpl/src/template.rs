@@ -377,14 +377,14 @@ description = "core layer"
         let loaded = Template::<Loaded>::load(template_dir.path()).unwrap();
         let validated = loaded.validate().unwrap();
         let resolved = validated
-            .resolve(&[], Context::for_test("acme", "P4suta"))
+            .resolve(&[], Context::for_test("acme", "34dipity"))
             .unwrap();
         let rendered = resolved.render().unwrap();
         let applied = rendered.apply(dest_dir.path()).unwrap();
 
         let readme = fs::read_to_string(dest_dir.path().join("README.md")).unwrap();
         assert!(readme.starts_with("# acme"));
-        assert!(readme.contains("(c) 2026 P4suta"));
+        assert!(readme.contains("(c) 2026 34dipity"));
 
         let gitignore = fs::read_to_string(dest_dir.path().join(".gitignore")).unwrap();
         assert_eq!(gitignore, "target/\n");
@@ -462,7 +462,7 @@ description = "core layer"
             .expect("load")
             .validate()
             .expect("validate")
-            .resolve(&[], Context::for_test("acme", "P4suta"))
+            .resolve(&[], Context::for_test("acme", "34dipity"))
             .expect("resolve")
             .render()
             .expect("render")
@@ -499,7 +499,7 @@ description = "core layer"
             .expect("load")
             .validate()
             .expect("validate")
-            .resolve(&[], Context::for_test("acme", "P4suta"))
+            .resolve(&[], Context::for_test("acme", "34dipity"))
             .expect("resolve");
         assert_eq!(resolved.inner.plan.order.len(), 1);
         assert_eq!(resolved.inner.plan.order[0].as_str(), "core");
@@ -515,7 +515,7 @@ description = "core layer"
             .expect("validate");
         let bogus = vec![LayerName::new("ghost").expect("name")];
         let err = validated
-            .resolve(&bogus, Context::for_test("acme", "P4suta"))
+            .resolve(&bogus, Context::for_test("acme", "34dipity"))
             .expect_err("must reject unknown layer");
         assert!(matches!(err, TmplError::Dag { .. }));
     }
@@ -549,7 +549,7 @@ description = "core layer"
                 .expect("load")
                 .validate()
                 .expect("validate")
-                .resolve(&[], Context::for_test("acme", "P4suta"))
+                .resolve(&[], Context::for_test("acme", "34dipity"))
                 .expect("resolve")
                 .render()
                 .expect("render")
@@ -593,7 +593,7 @@ description = "core layer"
             .expect("load")
             .validate()
             .expect("validate")
-            .resolve(&[], Context::for_test("acme", "P4suta"))
+            .resolve(&[], Context::for_test("acme", "34dipity"))
             .expect("resolve")
             .render()
             .expect("render")
@@ -609,7 +609,7 @@ description = "core layer"
 
         let dst_a = tempfile::tempdir().unwrap();
         let dst_b = tempfile::tempdir().unwrap();
-        let ctx = Context::for_test("acme", "P4suta");
+        let ctx = Context::for_test("acme", "34dipity");
 
         let run = |dst: &Path| {
             Template::<Loaded>::load(template_dir.path())

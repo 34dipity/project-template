@@ -1,5 +1,5 @@
 name = "core"
-description = "Core project files, licensing, editor and Git settings, mise toolchain, GitHub templates, and contact details for P4suta projects in README.md and SECURITY.md."
+description = "Core project files, licensing, editor and Git settings, mise toolchain, GitHub templates, and contact details for 34dipity projects in README.md and SECURITY.md."
 
 provides = ["licensing", "meta-files", "github-issue-templates"]
 requires = []

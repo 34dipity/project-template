@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/P4suta/project-template/schemas/manifest.schema.json",
+  "$id": "https://github.com/34dipity/project-template/schemas/manifest.schema.json",
   "title": "tmpl manifest",
   "description": "Schema for .template/manifest.toml — the registry of layers and the variables exposed to the render context.",
   "type": "object",
