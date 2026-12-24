@@ -249,7 +249,7 @@ mod tests {
         fs::write(layer_dir.join("files/.gitignore"), "target/\n").expect("write .gitignore");
 
         let layer = FilesystemLayer::load(&layer_dir).expect("load layer");
-        let ctx = Context::for_test("acme", "P4suta");
+        let ctx = Context::for_test("acme", "34dipity");
         let patch = layer.render(&ctx).expect("render");
 
         assert_eq!(patch.files.len(), 2);
@@ -264,7 +264,7 @@ mod tests {
             .iter()
             .find(|f| f.path.as_path() == "LICENSE")
             .expect("LICENSE must be present");
-        assert_eq!(license.content, "Copyright (c) 2026 P4suta\n");
+        assert_eq!(license.content, "Copyright (c) 2026 34dipity\n");
     }
 
     #[test]
@@ -284,7 +284,7 @@ mod tests {
             "{{ project.name }}|{{ answers.label }}|{% if answers.enabled %}enabled{% endif %}|{{ answers.count }}|{{ answers.items|join(',') }}\n",
         )
         .expect("write template");
-        let mut ctx = Context::for_test("acme", "P4suta");
+        let mut ctx = Context::for_test("acme", "34dipity");
         ctx.answers.insert(
             SmolStr::new("label"),
             AnswerValue::String("quoted \"value\"".to_owned()),
@@ -512,7 +512,7 @@ mod tests {
             .expect("crate dir lives under .template/")
             .join("layers/core");
         let layer = FilesystemLayer::load(&core_layer).expect("load core layer");
-        let ctx = Context::for_test("acme", "P4suta");
+        let ctx = Context::for_test("acme", "34dipity");
         let patch = layer.render(&ctx).expect("render core layer");
 
         let gitignore = patch
