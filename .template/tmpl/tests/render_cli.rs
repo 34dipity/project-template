@@ -90,6 +90,17 @@ fn bundled_cli_render_is_nonempty_reproducible_and_resolves_all_placeholders() {
 }
 
 #[test]
+fn the_example_of_a_source_template_names_the_repository_of_the_engine() {
+    let output = Command::new(env!("CARGO_BIN_EXE_tmpl"))
+        .args(["new", "--help"])
+        .output()
+        .expect("print the help of the command");
+    let help = String::from_utf8(output.stdout).expect("readable help");
+    let repository = env!("CARGO_PKG_REPOSITORY").replace("https://github.com/", "gh:");
+    assert!(help.contains(&repository));
+}
+
+#[test]
 fn contact_routes_follow_the_project_account() {
     let template = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()

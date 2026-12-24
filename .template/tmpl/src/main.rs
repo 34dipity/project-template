@@ -108,7 +108,7 @@ enum Command {
     /// Generate a new project from a remote GitHub template via the `gh` CLI.
     /// Equivalent to `gh repo create --template owner/repo dest --clone` plus an automatic `bash .template/bootstrap.sh`.
     New {
-        /// Source template, e.g. `gh:P4suta/project-template`.
+        /// Source template, e.g. `gh:34dipity/project-template`.
         source: String,
         /// Destination repository name (becomes the local directory).
         dest: String,
