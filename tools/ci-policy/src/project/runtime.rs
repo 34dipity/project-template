@@ -29,12 +29,12 @@ const COMMIT_HEX_LENGTH: usize = 40;
 const GIT_CONFIG_NULL_DEVICE: &str = if cfg!(windows) { "NUL" } else { "/dev/null" };
 const RUSTSEC_ADVISORY_REWRITE_KEY: &str = "url.https://github.com/RustSec/advisory-db.insteadOf";
 const RUSTSEC_ADVISORY_DATABASE: &str = "https://github.com/RustSec/advisory-db";
-const PROJECT_TEMPLATE_HTTPS: &[u8] = b"https://github.com/P4suta/project-template";
-const PROJECT_TEMPLATE_HTTPS_GIT: &[u8] = b"https://github.com/P4suta/project-template.git";
-const PROJECT_TEMPLATE_SCP: &[u8] = b"git@github.com:P4suta/project-template";
-const PROJECT_TEMPLATE_SCP_GIT: &[u8] = b"git@github.com:P4suta/project-template.git";
-const PROJECT_TEMPLATE_SSH: &[u8] = b"ssh://git@github.com/P4suta/project-template";
-const PROJECT_TEMPLATE_SSH_GIT: &[u8] = b"ssh://git@github.com/P4suta/project-template.git";
+const PROJECT_TEMPLATE_HTTPS: &[u8] = b"https://github.com/34dipity/project-template";
+const PROJECT_TEMPLATE_HTTPS_GIT: &[u8] = b"https://github.com/34dipity/project-template.git";
+const PROJECT_TEMPLATE_SCP: &[u8] = b"git@github.com:34dipity/project-template";
+const PROJECT_TEMPLATE_SCP_GIT: &[u8] = b"git@github.com:34dipity/project-template.git";
+const PROJECT_TEMPLATE_SSH: &[u8] = b"ssh://git@github.com/34dipity/project-template";
+const PROJECT_TEMPLATE_SSH_GIT: &[u8] = b"ssh://git@github.com/34dipity/project-template.git";
 const GIT_LOCATION: [&str; 6] = [
     "GIT_DIR",
     "GIT_WORK_TREE",
@@ -834,7 +834,7 @@ fn capability_valid(
         Capability::Policy => {
             job["uses"].as_str().is_some_and(|value| {
                 crate::immutable_reference(value)
-                    && (value.starts_with("P4suta/project-template/.github/workflows/")
+                    && (value.starts_with("34dipity/project-template/.github/workflows/")
                         || repository == PolicyRepository::ProjectTemplate
                             && value.starts_with("$/.github/workflows/"))
                     && (value.contains("common-policy.yml")
@@ -875,7 +875,7 @@ fn capability_valid(
     }
 }
 
-const PUBLIC_POLICY_ACTION: &[u8] = b"P4suta/project-template/.github/actions/ci-policy@";
+const PUBLIC_POLICY_ACTION: &[u8] = b"34dipity/project-template/.github/actions/ci-policy@";
 const SELF_POLICY_ACTION: &[u8] = b"$/.github/actions/ci-policy";
 
 fn policy_action(reference: &[u8], repository: PolicyRepository) -> bool {
@@ -1707,12 +1707,12 @@ mod proofs {
             matches!(
                 origin,
                 Some(
-                    b"https://github.com/P4suta/project-template"
-                        | b"https://github.com/P4suta/project-template.git"
-                        | b"git@github.com:P4suta/project-template"
-                        | b"git@github.com:P4suta/project-template.git"
-                        | b"ssh://git@github.com/P4suta/project-template"
-                        | b"ssh://git@github.com/P4suta/project-template.git"
+                    b"https://github.com/34dipity/project-template"
+                        | b"https://github.com/34dipity/project-template.git"
+                        | b"git@github.com:34dipity/project-template"
+                        | b"git@github.com:34dipity/project-template.git"
+                        | b"ssh://git@github.com/34dipity/project-template"
+                        | b"ssh://git@github.com/34dipity/project-template.git"
                 )
             )
         );
@@ -1747,7 +1747,7 @@ mod proofs {
             PolicyRepository::Consumer
         ));
         assert!(!policy_action(
-            b"P4suta/project-template/.github/actions/ci-policy@main",
+            b"34dipity/project-template/.github/actions/ci-policy@main",
             repository
         ));
         kani::cover!(accepted && reference != SELF_POLICY_ACTION);

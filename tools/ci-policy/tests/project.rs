@@ -69,8 +69,9 @@ fn invocation(repository: &Repository, cache: &tempfile::TempDir, extra: &[&str]
 }
 
 fn accepted(output: &std::process::Output) {
-    assert!(
-        output.status.success(),
+    assert_eq!(
+        output.status.code(),
+        Some(0),
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
@@ -195,7 +196,7 @@ fn candidate_fixture() -> (Repository, tempfile::TempDir) {
         "remote",
         "add",
         "origin",
-        "https://github.com/P4suta/project-template.git",
+        "https://github.com/34dipity/project-template.git",
     ]);
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     for workflow in [
@@ -511,7 +512,7 @@ fn another_repository_can_use_the_immutable_shared_aggregate_action() {
     let (repository, cache) = fixture();
     let path = repository.path().join(".github/workflows/ci.yml");
     let source = fs::read_to_string(&path).unwrap();
-    let reference = "P4suta/project-template/.github/actions/ci-policy@0a0bc78cfe9370c14beecbeca8f230f824218790";
+    let reference = "34dipity/project-template/.github/actions/ci-policy@0a0bc78cfe9370c14beecbeca8f230f824218790";
     let aggregate = format!(
         "  required:\n    if: always()\n    needs: [quality]\n    runs-on: ubuntu-latest\n    steps:\n      - id: policy\n        uses: {reference}\n      - env:\n          POLICY: ${{{{ steps.policy.outputs.executable }}}}\n          RESULTS: ${{{{ toJSON(needs) }}}}\n        run: '\"$POLICY\" gate --needs \"$RESULTS\" --require-json ''[\"quality\"]'''\n"
     );
@@ -526,9 +527,9 @@ fn another_repository_can_use_the_immutable_shared_aggregate_action() {
     );
     accepted(&invoke(&repository, &cache, &[]));
     for action in [
-        "P4suta/project-template/.github/actions/ci-policy@main",
+        "34dipity/project-template/.github/actions/ci-policy@main",
         "another-owner/project-template/.github/actions/ci-policy@0a0bc78cfe9370c14beecbeca8f230f824218790",
-        "P4suta/project-template/.github/actions/other@0a0bc78cfe9370c14beecbeca8f230f824218790",
+        "34dipity/project-template/.github/actions/other@0a0bc78cfe9370c14beecbeca8f230f824218790",
     ] {
         fs::write(
             &path,
@@ -628,7 +629,7 @@ fn self_policy_action_requires_the_original_repository_identity() {
         &serde_json::to_vec(&value).unwrap(),
     );
     let unknown = invocation(&repository, &cache, &[])
-        .env("GITHUB_REPOSITORY", "P4suta/project-template")
+        .env("GITHUB_REPOSITORY", "34dipity/project-template")
         .output()
         .unwrap();
     assert!(!unknown.status.success());
@@ -643,10 +644,10 @@ fn self_policy_action_requires_the_original_repository_identity() {
     assert!(!foreign.status.success());
     assert!(String::from_utf8_lossy(&foreign.stderr).contains("hosted capability"));
     for origin in [
-        "https://github.com/P4suta/project-template.git?ref=main",
-        "https://github.com.example/P4suta/project-template.git",
+        "https://github.com/34dipity/project-template.git?ref=main",
+        "https://github.com.example/34dipity/project-template.git",
         "https://github.com/another-owner/project-template.git",
-        "git@custom.example:P4suta/project-template.git",
+        "git@custom.example:34dipity/project-template.git",
     ] {
         repository.git(&["remote", "set-url", "origin", origin]);
         let invalid = invoke(&repository, &cache, &[]);
@@ -654,24 +655,24 @@ fn self_policy_action_requires_the_original_repository_identity() {
         assert!(String::from_utf8_lossy(&invalid.stderr).contains("hosted capability"));
     }
     for origin in [
-        "https://github.com/P4suta/project-template",
-        "https://github.com/P4suta/project-template.git",
-        "git@github.com:P4suta/project-template",
-        "git@github.com:P4suta/project-template.git",
-        "ssh://git@github.com/P4suta/project-template",
-        "ssh://git@github.com/P4suta/project-template.git",
+        "https://github.com/34dipity/project-template",
+        "https://github.com/34dipity/project-template.git",
+        "git@github.com:34dipity/project-template",
+        "git@github.com:34dipity/project-template.git",
+        "ssh://git@github.com/34dipity/project-template",
+        "ssh://git@github.com/34dipity/project-template.git",
     ] {
         repository.git(&["remote", "set-url", "origin", origin]);
         accepted(&invoke(&repository, &cache, &[]));
     }
     for origins in [
         [
-            "https://github.com/P4suta/project-template.git",
+            "https://github.com/34dipity/project-template.git",
             "https://github.com/another-owner/project-template.git",
         ],
         [
             "https://github.com/another-owner/project-template.git",
-            "https://github.com/P4suta/project-template.git",
+            "https://github.com/34dipity/project-template.git",
         ],
     ] {
         repository.git(&["config", "--unset-all", "remote.origin.url"]);
@@ -687,7 +688,7 @@ fn self_policy_action_requires_the_original_repository_identity() {
         "config",
         "--add",
         "remote.origin.url",
-        "https://github.com/P4suta/project-template.git",
+        "https://github.com/34dipity/project-template.git",
     ]);
     accepted(&invoke(&repository, &cache, &[]));
 }
@@ -721,7 +722,7 @@ fn consumers_cannot_replace_the_shared_policy_with_a_local_reusable_workflow() {
     let foreign = invoke(&repository, &cache, &[]);
     assert!(!foreign.status.success());
     assert!(String::from_utf8_lossy(&foreign.stderr).contains("hosted capability"));
-    let shared = local.replace("$/.github/workflows/common-policy.yml", "P4suta/project-template/.github/workflows/common-policy.yml@0a0bc78cfe9370c14beecbeca8f230f824218790");
+    let shared = local.replace("$/.github/workflows/common-policy.yml", "34dipity/project-template/.github/workflows/common-policy.yml@0a0bc78cfe9370c14beecbeca8f230f824218790");
     repository.write(".github/workflows/ci.yml", shared.as_bytes());
     accepted(&invoke(&repository, &cache, &[]));
 }
